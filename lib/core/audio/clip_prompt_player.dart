@@ -13,6 +13,7 @@ class ClipPromptPlayer implements PromptPlayer {
   _Request? _pending;
   Utterance? _blocked;
   bool _isPlaying = false;
+  bool _isHeld = false;
   int _stops = 0;
 
   @override
@@ -32,6 +33,20 @@ class ClipPromptPlayer implements PromptPlayer {
   }
 
   @override
+  Future<void> pause() async {
+    if (!_isPlaying || _isHeld) return;
+    _isHeld = true;
+    await _speaker.pause();
+  }
+
+  @override
+  Future<void> resume() async {
+    if (!_isHeld) return;
+    _isHeld = false;
+    await _speaker.resume();
+  }
+
+  @override
   Future<void> stop() async {
     _blocked = null;
     await _cut();
@@ -45,6 +60,7 @@ class ClipPromptPlayer implements PromptPlayer {
 
   Future<void> _cut() {
     _stops++;
+    _isHeld = false;
     return _speaker.stop();
   }
 

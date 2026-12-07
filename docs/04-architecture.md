@@ -9,7 +9,7 @@
 | State | **Riverpod** | Testable, no global singletons |
 | Navigation | **go_router** | Map → unit → activity, with deep links for testing. Screens replace each other (`go`), so each one handles the system back (button or gesture) with `SystemBack`, going up one level like its own back button |
 | Local storage | **drift** (SQLite) | Profiles, progress and the event log. Queryable for the teacher view and CSV export |
-| Audio | **just_audio** (speech), **flame_audio** (effects) | Short clips, low latency, preloading per activity |
+| Audio | **audioplayers** (speech and effects) | Short recorded clips. When the app goes to the background Leo pauses mid-phrase; back within a minute he continues where he was, after that the phrase is dropped (`PausablePromptPlayer`) |
 | Localization | Flutter `intl` / ARB | Adult-facing UI only (settings, teacher view). Child-facing prompts are audio |
 
 Package choices get re-checked for maintenance status when the project starts.
@@ -40,7 +40,7 @@ lib/
   activities/
     common/         activity frame: intro → items → feedback → reward
     spatial/        up_down, left_right, positions, follow_path
-    listening/      clap_syllables, rhymes, same_sound, blend
+    listening/      clap_syllables, rhymes, blend
     letter/         meet, trace, find
     syllables/      starts_with, ends_with, build_word, circle_it
     reading/        read_and_match, leo_reads

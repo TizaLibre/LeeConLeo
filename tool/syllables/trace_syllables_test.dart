@@ -14,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lee_con_leo/core/content/models/content_bundle.dart';
+import 'package:lee_con_leo/core/content/models/writing_lines.dart';
 
 const only = String.fromEnvironment('ONLY');
 const preview = String.fromEnvironment('PREVIEW');
@@ -33,6 +34,8 @@ class Glyphs {
   int get width => (painter.width + 2 * margin).ceil();
 
   int get height => (painter.height + 2 * margin).ceil();
+
+  double get baseline => margin + painter.computeDistanceToActualBaseline(TextBaseline.alphabetic);
 
   Rect box(int index) => painter
       .getBoxesForSelection(TextSelection(baseOffset: index, extentOffset: index + 1))
@@ -577,15 +580,16 @@ void writeLetter(String letter, List<List<Pt>> lower, Pt offset) {
   file.writeAsStringSync('lower:\n${lines.join('\n')}\nupper:$upper');
 }
 
-String yaml(List<List<Pt>> strokes) {
-  final all = strokes.expand((s) => s);
-  final left = all.map((p) => p.x).reduce(min);
-  final top = all.map((p) => p.y).reduce(min);
+String yaml(List<List<Pt>> strokes, double baseline) {
+  final left = strokes.expand((s) => s).map((p) => p.x).reduce(min);
   final lines = [
     for (final stroke in strokes)
       [
         for (final p in stroke)
-          [((p.x - left) / unit + 20).round(), ((p.y - top) / unit + 20).round()],
+          [
+            ((p.x - left) / unit + 20).round(),
+            ((p.y - baseline) / unit + WritingLines.baseline).round(),
+          ],
       ].fold(
         <List<int>>[],
         (kept, p) =>
@@ -659,7 +663,9 @@ void main() {
       }
       for (final syllable in bundle.syllables.keys.where(wanted)) {
         final strokes = (await guided(syllable))?.strokes ?? await trace(syllable, bundle);
-        File('content/syllables/$syllable.yaml').writeAsStringSync(yaml(strokes));
+        File(
+          'content/syllables/$syllable.yaml',
+        ).writeAsStringSync(yaml(strokes, Glyphs(syllable).baseline));
         if (preview.isNotEmpty) await writePreview(syllable, strokes);
       }
     });

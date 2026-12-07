@@ -16,6 +16,7 @@ Word _word(String text, List<String> syllables, List<String> sounds) =>
 
 final _hielo = _word('hielo', ['hie', 'lo'], ['ye', 'lo']);
 final _humo = _word('humo', ['hu', 'mo'], ['u', 'mo']);
+final _murcielago = _word('murciélago', ['mur', 'cié', 'la', 'go'], ['mur', 'sie', 'la', 'go']);
 final _cebra = _word('cebra', ['ce', 'bra'], ['se', 'bra']);
 final _semilla = _word('semilla', ['se', 'mi', 'lla'], ['se', 'mi', 'ya']);
 final _taza = _word('taza', ['ta', 'za'], ['ta', 'sa']);
@@ -27,18 +28,18 @@ void main() {
   test('every game needs the word both said and written with the syllable', () {
     expect(PictureSoundGame.startsWith.matches(_cebra, 'se'), isFalse);
     expect(PictureSoundGame.startsWith.matches(_semilla, 'se'), isTrue);
-    expect(PictureSoundGame.sameSound.matches(_cebra, 'se'), isFalse);
-    expect(PictureSoundGame.sameSound.matches(_semilla, 'se'), isTrue);
-    expect(PictureSoundGame.sameSound.matches(_hielo, 'i'), isFalse);
-    expect(PictureSoundGame.sameSound.matches(_humo, 'u'), isFalse);
+    expect(PictureSoundGame.startsWith.matches(_hielo, 'i'), isFalse);
+    expect(PictureSoundGame.startsWith.matches(_humo, 'u'), isFalse);
     expect(PictureSoundGame.endsWith.matches(_taza, 'sa'), isFalse);
     expect(PictureSoundGame.endsWith.matches(_mesa, 'sa'), isTrue);
   });
 
   test('a word that sounds or looks like the answer is never a wrong option', () {
-    expect(PictureSoundGame.sameSound.resembles(_cebra, 'se'), isTrue);
+    expect(PictureSoundGame.startsWith.resembles(_cebra, 'se'), isTrue);
     expect(PictureSoundGame.startsWith.resembles(_humo, 'hu'), isTrue);
     expect(PictureSoundGame.startsWith.resembles(_mesa, 'se'), isFalse);
+    expect(PictureSoundGame.contains.matches(_murcielago, 'mu'), isFalse);
+    expect(PictureSoundGame.contains.resembles(_murcielago, 'mu'), isTrue);
   });
 
   test('contains finds the syllable anywhere, ignoring accents', () {

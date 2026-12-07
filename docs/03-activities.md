@@ -65,7 +65,6 @@ map** button.
 |---|---|
 | *Clap the syllables* | See a picture and hear its word, tap the clapping hands once per syllable (*ma-ri-po-sa* → 4), then the check. Each tap adds a dot and sounds a clap; a wrong count clears them, and the hint shows the right number of empty dots. On the first word, and as the hint, Leo shows how first ("¡Mira cómo aplaudo!"): he says the word split up and claps on each syllable (silently, so his voice stays clear), with a blue dot and the hands button bouncing, then says "¡Ahora tú!". When right, Leo says the word split up while clapping along. Words start with the step's syllables, said and written that way (no *cebra* for *se*); when fewer than four do, words that contain them join (*luna*, *mano* for *na*), and only a step with none of its own uses any word. Rounds rotate 1–4 syllables |
 | *Rhymes* | Hear two words, tap the happy or sad face |
-| *Same sound* | Hear a sound, pick the picture that starts with it. *Starts with* without the written card, using the same questions. Like every picture game, a word only counts when it is both said and written with the sound (*humo* is not a *u* word, *cebra* is not a *se* word), and pictures that sound or look like any syllable of the step are never the wrong options (no *cebra* or *zorrillo* among the s-family's wrong pictures) |
 | *Blend the sounds* | Leo says "Junta los pedacitos… ma… pa" while the written syllables appear one by one, and the child picks the picture among 3 (*mapa*). A wrong picture is named. Words follow the *Build the word* rule, so it runs on syllable steps from pa on, just before *Build the word* |
 
 ### Letter sequence (for each vowel and consonant)
@@ -73,7 +72,7 @@ map** button.
 | Step | Mechanic |
 |---|---|
 | *Meet* | Leo says the letter's name and its key word, then presents each form while it lights up ("Esta es la… eme mayúscula", "Y esta es la… eme minúscula"). Only then he asks for each case in turn |
-| *Trace* | Follow the strokes in the correct order with a finger: a glowing start point (children may not know numbers yet), arrows, and a path that fills in as the finger moves. The path only fills where the finger really passes, also between fast touch updates, so a swipe can't skip a loop. Straying off the line pauses the fill, and it resumes as soon as the finger is back where it stopped, without lifting |
+| *Trace* | Follow the strokes in the correct order with a finger: a glowing start point (children may not know numbers yet), arrows, and a path that fills in as the finger moves. The path only fills where the finger really passes, also between fast touch updates, so a swipe can't skip a loop. Writing lines like a school notebook (top, dashed middle, baseline, descender) sit behind the letter, and every letter uses the same lines, so the child sees that a lowercase *a* is smaller than the *A*. Straying off the line pauses the fill, and it resumes as soon as the finger is back where it stopped, without lifting |
 | *Find* | Letters float as bubbles. Pop every target letter, avoiding lookalikes (b/d, p/q, m/n) |
 
 ### Syllable sequence (for each consonant, after its letter)
@@ -93,7 +92,7 @@ vowel, first in order (*ma me mi mo mu*), then mixed, then written.
 
 | Activity | Mechanic |
 |---|---|
-| *Starts with* | Hear a syllable and see it written, and 4 pictures appear. Tap (or drag a line to) the one that starts with it. Tapping a picture speaks its name |
+| *Starts with* | Hear a syllable and see it written, and 4 pictures appear. Tap (or drag a line to) the one that starts with it. Tapping a picture speaks its name. A word only counts when it is both said and written with the syllable (*humo* is not a *u* word, *cebra* is not a *se* word), and pictures that sound or look like any syllable of the step are never the wrong options, including words whose letters hold the syllable inside a longer one (*murciélago*, *mur-cié-la-go*, is never a wrong option for *mu*). A listening-only version without the written syllable (*Same sound*) was dropped: with that rule it asked exactly the same |
 | *Ends with* | Same, with the ending |
 | *Contains* | Same, with the syllable anywhere in the word (*piña* has *ña*). Carries steps like *ñ*, whose syllables rarely start a word |
 | *Build the word* (new) | A picture and its spoken word. Drag or tap syllable tiles into the slots in order (*ma + pa*), among two extra syllables of the family. A wrong tile speaks that syllable. Words use only syllables already taught and at least one of the step's own |

@@ -21,12 +21,10 @@ class PictureItem extends ActivityItem {
     required super.optionNames,
     required this.sound,
     required this.images,
-    this.showsSound = true,
   });
 
   final String sound;
   final Map<String, String> images;
-  final bool showsSound;
 }
 
 class PictureSoundActivity implements ActivitySpec {
@@ -35,7 +33,6 @@ class PictureSoundActivity implements ActivitySpec {
   static const startsWith = PictureSoundActivity._(PictureSoundGame.startsWith);
   static const endsWith = PictureSoundActivity._(PictureSoundGame.endsWith);
   static const contains = PictureSoundActivity._(PictureSoundGame.contains);
-  static const sameSound = PictureSoundActivity._(PictureSoundGame.sameSound);
 
   final PictureSoundGame game;
 
@@ -107,7 +104,6 @@ class PictureSoundActivity implements ActivitySpec {
       options: [for (final word in words) word.text],
       optionNames: {for (final word in words) word.text: SpokenLine(word.text, clip: word.audio)},
       images: {for (final word in words) word.text: word.image!},
-      showsSound: game.showsSound,
     );
   }
 

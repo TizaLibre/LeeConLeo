@@ -109,6 +109,7 @@ class _TraceViewState extends State<TraceView> with SingleTickerProviderStateMix
                     guide: colors.surfaceContainerHighest,
                     ink: colors.primary,
                     marker: colors.tertiary,
+                    lines: colors.outlineVariant,
                   ),
                 ),
               ),

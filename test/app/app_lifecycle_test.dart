@@ -10,7 +10,9 @@ import '../fakes/recording_prompt_player.dart';
 import '../fakes/test_content.dart';
 
 void main() {
-  testWidgets('Leo goes quiet while the app is in the background', (tester) async {
+  testWidgets('Leo pauses while the app is in the background and continues on return', (
+    tester,
+  ) async {
     tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
       disableAnimations: true,
     );
@@ -36,9 +38,10 @@ void main() {
 
     moveTo([AppLifecycleState.inactive, AppLifecycleState.hidden, AppLifecycleState.paused]);
     expect(player.isPaused, isTrue);
-    expect(recording.calls.last, RecordingPromptPlayer.stopCall);
+    expect(recording.calls.last, RecordingPromptPlayer.pauseCall);
 
     moveTo([AppLifecycleState.hidden, AppLifecycleState.inactive, AppLifecycleState.resumed]);
     expect(player.isPaused, isFalse);
+    expect(recording.calls.last, RecordingPromptPlayer.resumeCall);
   });
 }

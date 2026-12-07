@@ -7,24 +7,40 @@ import '../../fakes/recording_prompt_player.dart';
 void main() {
   late RecordingPromptPlayer inner;
   late PausablePromptPlayer player;
+  late DateTime now;
 
   setUp(() {
     inner = RecordingPromptPlayer();
-    player = PausablePromptPlayer(inner);
+    now = DateTime(2026, 12, 6, 10);
+    player = PausablePromptPlayer(inner, clock: () => now);
   });
 
-  test('pausing stops the current phrase and keeps new ones quiet', () async {
+  test('pausing holds the current phrase and keeps new ones quiet', () async {
     await player.pause();
     await player.say(Utterance.text('Toca la flecha de arriba.'));
 
-    expect(inner.calls, [RecordingPromptPlayer.stopCall]);
+    expect(inner.calls, [RecordingPromptPlayer.pauseCall]);
   });
 
-  test('after resuming, Leo speaks again', () async {
+  test('coming back within a minute continues the phrase where it was', () async {
     await player.pause();
-    player.resume();
+    now = now.add(const Duration(seconds: 50));
+    await player.resume();
     await player.say(Utterance.text('¡Muy bien!'));
 
-    expect(inner.spoken, ['¡Muy bien!']);
+    expect(inner.calls, [
+      RecordingPromptPlayer.pauseCall,
+      RecordingPromptPlayer.resumeCall,
+      '¡Muy bien!',
+    ]);
+  });
+
+  test('after more than a minute away the held phrase is dropped', () async {
+    await player.pause();
+    now = now.add(const Duration(minutes: 2));
+    await player.resume();
+
+    expect(inner.calls, [RecordingPromptPlayer.pauseCall, RecordingPromptPlayer.stopCall]);
+    expect(player.isPaused, isFalse);
   });
 }

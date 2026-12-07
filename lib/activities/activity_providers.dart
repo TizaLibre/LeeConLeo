@@ -22,7 +22,6 @@ final _games = <ActivitySpec>[
   DirectionActivity.leftRight,
   const PositionsActivity(),
   const ClapActivity(),
-  PictureSoundActivity.sameSound,
   const MeetActivity(),
   const TraceActivity(),
   const FindActivity(),

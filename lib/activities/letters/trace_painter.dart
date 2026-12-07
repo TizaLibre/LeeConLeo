@@ -14,6 +14,7 @@ class TracePainter extends CustomPainter {
     required this.guide,
     required this.ink,
     required this.marker,
+    required this.lines,
   }) : super(repaint: glow);
 
   static const inkShare = 0.7;
@@ -21,6 +22,9 @@ class TracePainter extends CustomPainter {
   static const haloShare = 1.6;
   static const arrowShare = 0.6;
   static const arrowLookAhead = 3.0;
+  static const lineShare = 0.06;
+  static const baselineShare = 0.12;
+  static const dashShare = 0.6;
 
   final TracePath path;
   final StrokeTracer tracer;
@@ -28,11 +32,13 @@ class TracePainter extends CustomPainter {
   final Color guide;
   final Color ink;
   final Color marker;
+  final Color lines;
 
   double get _width => path.strokeWidth;
 
   @override
   void paint(Canvas canvas, Size size) {
+    _writingLines(canvas, size.width);
     for (final stroke in path.strokes) {
       _line(canvas, stroke, guide, _width);
     }
@@ -44,6 +50,26 @@ class TracePainter extends CustomPainter {
       }
     }
     if (!tracer.isComplete) _marker(canvas);
+  }
+
+  void _writingLines(Canvas canvas, double width) {
+    final thin = Paint()
+      ..color = lines
+      ..strokeWidth = _width * lineShare;
+    canvas
+      ..drawLine(Offset(0, path.top), Offset(width, path.top), thin)
+      ..drawLine(Offset(0, path.bottom), Offset(width, path.bottom), thin)
+      ..drawLine(
+        Offset(0, path.baseline),
+        Offset(width, path.baseline),
+        Paint()
+          ..color = lines
+          ..strokeWidth = _width * baselineShare,
+      );
+    final dash = _width * dashShare;
+    for (var x = 0.0; x < width; x += dash * 2) {
+      canvas.drawLine(Offset(x, path.middle), Offset(min(x + dash, width), path.middle), thin);
+    }
   }
 
   void _line(Canvas canvas, Stroke points, Color color, double width) {

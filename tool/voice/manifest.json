@@ -1702,12 +1702,6 @@
       "file": "assets/audio/prompts/listening.clap.ask.0.m4a"
     },
     {
-      "promptId": "listening.same_sound.intro",
-      "index": 0,
-      "text": "¡Escucha bien! Toca el dibujo que empieza con el sonido que te digo.",
-      "file": "assets/audio/prompts/listening.same_sound.intro.0.m4a"
-    },
-    {
       "promptId": "listening.clap.abeja",
       "index": 0,
       "text": "Aa... be... ja.",
@@ -2317,11 +2311,11 @@
     {
       "promptId": "listening.clap.árbol",
       "index": 0,
-      "text": "Ár-bol.",
+      "text": "Ár. bol.",
       "file": "assets/audio/prompts/listening.clap.árbol.0.m4a",
       "beats": [
-        0.05,
-        0.19
+        0.04,
+        0.62
       ]
     },
     {
