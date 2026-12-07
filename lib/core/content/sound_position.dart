@@ -27,6 +27,15 @@ enum SoundPosition {
     };
   }
 
+  bool isWritten(Word word, String sound) {
+    final text = SpanishLetters.plain(word.text);
+    return switch (this) {
+      start => text.startsWith(sound),
+      end => text.endsWith(sound),
+      inside => text.contains(sound),
+    };
+  }
+
   String promptId(String sound) => switch (this) {
     start => SoundPromptIds.startsWith(sound),
     end => SoundPromptIds.endsWith(sound),

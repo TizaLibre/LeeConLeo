@@ -611,9 +611,6 @@ listening.clap.show:
 listening.clap.your_turn:
   - ¡Ahora tú!
 
-listening.same_sound.intro:
-  - ¡Escucha bien! Toca el dibujo que empieza con el sonido que te digo.
-
 listening.clap.abeja:
   - Aa... be... ja.
 
@@ -796,7 +793,7 @@ listening.clap.vela:
   - Ve... la.
 
 listening.clap.árbol:
-  - Ár-bol.
+  - Ár. bol.
 
 letter.meet.d:
   - Esta es la... de. ¡La... de de dedo!

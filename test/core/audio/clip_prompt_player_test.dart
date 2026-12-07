@@ -25,6 +25,14 @@ class FakeClipSpeaker implements ClipSpeaker {
     return results[clip] ?? ClipResult.played;
   }
 
+  final List<String> calls = [];
+
+  @override
+  Future<void> pause() async => calls.add('pause');
+
+  @override
+  Future<void> resume() async => calls.add('resume');
+
   @override
   Future<void> stop() async {
     stops++;
@@ -137,5 +145,35 @@ void main() {
 
     expect(speaker.played, ['reward.m4a']);
     expect(speaker.stops, 1);
+  });
+
+  test('pausing holds the clip being played, and resuming continues it', () async {
+    speaker.holds = true;
+    final said = player.say(clips(['intro', 'ask']));
+    await settle();
+
+    await player.pause();
+    await player.resume();
+    speaker.finish();
+    await settle();
+    speaker.finish();
+    await said;
+
+    expect(speaker.calls, ['pause', 'resume']);
+    expect(speaker.played, ['intro.m4a', 'ask.m4a']);
+  });
+
+  test('pausing with nothing playing does nothing, and a stop forgets the pause', () async {
+    await player.pause();
+    expect(speaker.calls, isEmpty);
+
+    speaker.holds = true;
+    unawaited(player.say(clips(['intro'])));
+    await settle();
+    await player.pause();
+    await player.stop();
+    await player.resume();
+
+    expect(speaker.calls, ['pause']);
   });
 }

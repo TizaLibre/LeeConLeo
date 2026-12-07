@@ -7,8 +7,6 @@ import 'package:lee_con_leo/activities/common/activity_context.dart';
 import 'package:lee_con_leo/activities/common/activity_screen.dart';
 import 'package:lee_con_leo/activities/listening/clap_activity.dart';
 import 'package:lee_con_leo/activities/listening/clap_view.dart';
-import 'package:lee_con_leo/activities/sounds/picture_sound_activity.dart';
-import 'package:lee_con_leo/activities/sounds/picture_sound_view.dart';
 import 'package:lee_con_leo/core/audio/audio_providers.dart';
 import 'package:lee_con_leo/core/audio/sound_effects.dart';
 import 'package:lee_con_leo/core/content/activity_ids.dart';
@@ -51,12 +49,7 @@ final _content = ContentBundle(
       stage: 2,
       name: 'vocales',
       steps: [
-        PathStep(
-          id: 'o',
-          grapheme: 'o',
-          sounds: ['o'],
-          activities: [ActivityIds.clap, ActivityIds.sameSound],
-        ),
+        PathStep(id: 'o', grapheme: 'o', sounds: ['o'], activities: [ActivityIds.clap]),
       ],
     ),
   ],
@@ -67,8 +60,6 @@ final _content = ContentBundle(
       'listening.clap.ask': ['clap'],
       'listening.clap.show': ['look'],
       'listening.clap.your_turn': ['your turn'],
-      'listening.same_sound.intro': ['intro'],
-      'syllables.starts_with.o': ['starts o'],
       for (final word in _words) 'listening.clap.${word.text}': [word.syllables.join('-')],
     },
     beats: {
@@ -262,17 +253,6 @@ void main() {
       await tester.tap(find.byKey(ClapView.clapKey));
 
       expect(effects.played, [SoundEffects.clap, SoundEffects.clap]);
-    });
-
-    testWidgets('same sound asks like starts with but shows no letters', (tester) async {
-      await play(tester, ActivityIds.sameSound);
-
-      expect(player.spoken.last, 'starts o');
-      expect(find.byKey(PictureSoundView.soundKey), findsNothing);
-      final item = PictureSoundActivity.sameSound
-          .buildItems(ActivityContext(content: _content, step: step, random: Random(1)))
-          .first;
-      expect(item.options, hasLength(PictureSoundActivity.choices));
     });
   });
 }

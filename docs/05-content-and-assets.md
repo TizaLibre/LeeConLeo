@@ -84,8 +84,13 @@ upper:
 
 Each stroke is a list of `[x, y]` points (y grows downwards) in the order the finger
 moves, and the strokes are listed in writing order. A stroke with one point is a dot
-(the dot of the *i*). The app smooths the points into curves and scales the letter to
-the screen, so the units don't matter. Draw the shapes to match Playwrite Chile.
+(the dot of the *i*). The app smooths the points into curves and scales them to the
+screen. Letters and syllables share one frame of writing lines, in units of 1/5 px of the
+font at 420 px (`WritingLines`): top line at y = 20 (capitals and ascenders), middle line
+at 73 (lowercase height), baseline at 117 and descender line at 171. The trace screen
+draws these lines and scales the whole frame, not each letter, so a lowercase *a* sits in
+the middle band and looks smaller than the *A*. Draw the shapes to match Playwrite Chile
+on those lines.
 
 ### `syllables/ma.yaml`
 
@@ -109,8 +114,7 @@ A syllable step lists its syllables in `sounds` (`[ma, me, mi, mo, mu]`). *Start
 *Ends with* and *Contains* ask only the syllables some picture fits, so a step can use them
 even when no word ends in *mu* or starts with *ñi*. Because these games show the written
 syllable, a picture fits only when its word is also **spelled** that way: *cebra* sounds
-like *se* but is not offered for **se**. *Same sound* shows no letters and matches by sound
-only. Wrong choices never sound like the asked syllable.
+like *se* but is not offered for **se**. Wrong choices never sound like the asked syllable.
 *Clap the syllables* needs a `listening.clap.<word>` phrase for every pictured word of 1–4
 syllables: the word split up ("A... be... ja."). *Blend the sounds* says the same phrase
 after `syllables.blend.ask`.
